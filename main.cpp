@@ -1,4 +1,5 @@
 #include "guestbook.h"
+#include "hotelmenu.h"
 
 #include <iostream>
 #include <sstream>
@@ -74,8 +75,10 @@ int main()
 #endif
 
     guestbook book("guests.txt");
+    hotelbook hotel("hotel.txt");
     try {
         book.load();
+        hotel.load(book);
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
         return 1;
@@ -84,7 +87,8 @@ int main()
     while (true) {
         try {
             std::cout << "\n1. Добавить гостя\n2. Список гостей\n3. Найти гостя\n"
-                         "4. Изменить карточку\n5. Удалить запись\n0. Выход\n";
+                         "4. Изменить карточку\n5. Удалить запись\n";
+            hotelMenu();
             std::string choice = readLine("Выберите действие: ");
             if (choice == "0")
                 break;
@@ -105,11 +109,13 @@ int main()
                     book.edit(id, readCard(*person));
                     std::cout << "Карточка сохранена.\n";
                 } else if (readLine("Удалить запись «" + person->fullName + "»? (да/нет): ") == "да") {
+                    if (hotel.activeGuest(id))
+                        throw std::invalid_argument("Сначала оформите выезд гостя.");
                     book.remove(id);
                     std::cout << "Запись удалена.\n";
                 }
-            } else {
-                std::cout << "Выберите пункт от 0 до 5.\n";
+            } else if (!hotelAction(choice, book, hotel)) {
+                std::cout << "Выберите пункт от 0 до 15.\n";
             }
         } catch (const std::ios_base::failure&) {
             break;

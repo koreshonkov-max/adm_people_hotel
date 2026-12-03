@@ -1,0 +1,16 @@
+build/
+/build-*/
+*.pro.user*
+*.o
+*.obj
+*.exe
+/adm_people_hotel
+/Makefile*
+/.qmake.stash
+/guests.txt
+/guests.txt.tmp
+/hotel.txt
+/hotel.txt.tmp
+__pycache__/
+
+/adm_people_hotel_console

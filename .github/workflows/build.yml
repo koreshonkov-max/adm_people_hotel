@@ -1,0 +1,15 @@
+name: Build
+
+on: [push, pull_request]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev qmake6
+      - name: Build graphical application
+        run: mkdir build && cd build && qmake6 ../adm_people_hotel.pro && make -j2
+      - name: Build console application
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror main.cpp guestbook.cpp hotelbook.cpp hotelmenu.cpp -o adm_people_hotel_console
